@@ -1,0 +1,31 @@
+name: Build Android App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install Buildozer
+      run: |
+        pip install --upgrade pip
+        pip install buildozer
+
+    - name: Set up Buildozer
+      run: |
+        buildozer init
+
+    - name: Build the App
+      run: |
+        buildozer android debug
